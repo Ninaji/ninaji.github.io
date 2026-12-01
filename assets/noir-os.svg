@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="NOIR/OS">
+  <!-- Logo do sistema fictício NOIR/OS: colchetes < > com um núcleo. Uma cor só, para usar como CSS mask. -->
+  <polygon points="104,30 20,120 104,210 104,176 54,120 104,64"/>
+  <polygon points="136,30 220,120 136,210 136,176 186,120 136,64"/>
+  <polygon points="120,92 148,120 120,148 92,120"/>
+</svg>

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brian Mikalkenas · Defesa Cibernética</title>
+<meta name="description" content="Brian Cassemiro Mikalkenas — Tecnólogo em Defesa Cibernética (FIAP). Blue Team, SOC, redes, Linux e OSINT. FIAP Next CTF ouro, Hack The Box rank Hacker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@400;600&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-phase="boot">
+
+<!-- papel de parede: padrão pontilhado + logo do NOIR/OS em 2 cores -->
+<div class="wall" aria-hidden="true">
+  <div class="wall-mask"></div>
+  <div class="scan"></div>
+</div>
+
+<!-- tela de boot estilo BIOS -->
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-logo"></div>
+  <pre id="bootText"></pre>
+</div>
+
+<!-- barra de fase da "sala" (room) -->
+<div class="room" role="status" aria-live="polite">
+  <span class="room-name">room://brian-mikalkenas</span>
+  <span class="room-phase" id="phaseName">BOOT</span>
+  <span class="room-tasks"><span id="taskCount">0</span>/8 tasks</span>
+  <span class="room-bar"><i id="roomFill"></i></span>
+</div>
+
+<main id="desk">
+
+  <!-- 0. whoami -->
+  <section class="stage" id="s-whoami" data-phase="recon" data-label="RECON" data-cmds='[["whoami","brian"],["id","uid=1000(brian) gid=1000(brian) groups=blue-team,soc,redes,linux,osint"]]'>
+    <div class="win w95 open-anim">
+      <div class="title"><span class="ico i-term"></span><span>whoami.exe</span><span class="tb"><b>_</b><b>□</b><b>×</b></span></div>
+      <div class="body hero">
+        <p class="mono dim">C:\&gt; whoami /all</p>
+        <h1 class="glitch" data-text="BRIAN MIKALKENAS">BRIAN MIKALKENAS</h1>
+        <p class="role">Tecnólogo em Defesa Cibernética · Blue Team · SOC</p>
+        <table class="kv">
+          <tr><td>local</td><td>Aldeia da Serra – SP</td></tr>
+          <tr><td>status</td><td><span class="blink-dot"></span> disponível para início imediato</td></tr>
+          <tr><td>idiomas</td><td>português nativo · inglês fluente</td></tr>
+          <tr><td>xp em VR</td><td>9 anos (2017 → hoje)</td></tr>
+        </table>
+        <div class="btns">
+          <a class="btn" href="#s-contato">Contato</a>
+          <a class="btn" href="curriculo.pdf" download>curriculo.pdf</a>
+        </div>
+        <p class="hint mono">▼ role para iniciar o reconhecimento</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. Task 1 — Recon / OSINT -->
+  <section class="stage" id="s-osint" data-phase="recon" data-label="RECON / OSINT" data-cmds='[["theHarvester -d brian.local -b all","[*] alvo: brian\n[+] perfil, formação e contatos encontrados"],["pwd","/home/brian/aldeia-da-serra"]]'>
+    <div class="task-head"><span class="tag">TASK 1</span> Reconhecimento (OSINT)</div>
+    <div class="grid-2">
+      <div class="win xw">
+        <div class="title"><span class="ico i-globe"></span><span>osint-graph</span><span class="tb"><b>×</b></span></div>
+        <div class="body">
+          <svg class="graph" viewBox="0 0 320 220" role="img" aria-label="Mapa de OSINT ligando Brian à FIAP, VR Quest, CTF e Hack The Box">
+            <g class="edges">
+              <line x1="160" y1="110" x2="60" y2="40"/><line x1="160" y1="110" x2="270" y2="45"/>
+              <line x1="160" y1="110" x2="45" y2="175"/><line x1="160" y1="110" x2="275" y2="180"/>
+              <line x1="160" y1="110" x2="160" y2="200"/>
+            </g>
+            <g class="nodes">
+              <g class="n" style="--d:0"><rect x="118" y="96" width="84" height="28"/><text x="160" y="115">brian</text></g>
+              <g class="n" style="--d:1"><rect x="20" y="26" width="80" height="26"/><text x="60" y="44">FIAP</text></g>
+              <g class="n" style="--d:2"><rect x="222" y="31" width="96" height="26"/><text x="270" y="49">VR Quest</text></g>
+              <g class="n" style="--d:3"><rect x="2" y="162" width="86" height="26"/><text x="45" y="180">CTF 1º</text></g>
+              <g class="n" style="--d:4"><rect x="228" y="167" width="92" height="26"/><text x="274" y="185">HTB</text></g>
+              <g class="n" style="--d:5"><rect x="118" y="188" width="84" height="26"/><text x="160" y="206">UNIP</text></g>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="win w95">
+        <div class="title"><span class="ico i-note"></span><span>sobre.txt - Bloco de notas</span><span class="tb"><b>_</b><b>×</b></span></div>
+        <div class="menu"><span>Arquivo</span><span>Editar</span><span>Ajuda</span></div>
+        <div class="body paper">
+          <p>Sou apaixonado por tecnologia e aprendo por conta própria, indo fundo nos temas que me interessam. Trabalho há 9 anos com realidade virtual, criando experiências imersivas.</p>
+          <p>Formado em <b>Defesa Cibernética (FIAP)</b> e bacharel em <b>Ciência da Computação (UNIP)</b>. Foco em <b>Blue Team e SOC</b>; busco uma posição inicial (júnior).</p>
+          <p>Uso <b>assistentes virtuais de IA</b> para automatizar tarefas pesadas: scripts, triagem de logs e dados, documentação e pesquisa.</p>
+        </div>
+      </div>
+    </div>
+    <div class="answer" data-flag="FLAG{blue_team_soc}"><label>Qual é o foco do alvo?</label><span class="field"></span><span class="ok">✔ correto</span></div>
+  </section>
+
+  <!-- 2. Task 2 — Enumeração (formação + experiência) -->
+  <section class="stage" id="s-enum" data-phase="enum" data-label="ENUMERAÇÃO" data-cmds='[["ls -la ~/formacao","drwxr-x--- fiap_defesa_cibernetica  2026\ndrwxr-x--- unip_ciencia_computacao  2021"],["history | grep trabalho","2017-hoje  dev-vr-ar   @vr-quest\n2019       helpdesk-ti @prefeitura-itapevi"]]'>
+    <div class="task-head"><span class="tag">TASK 2</span> Enumeração</div>
+    <div class="grid-2">
+      <div class="win w95">
+        <div class="title"><span class="ico i-folder"></span><span>C:\FORMACAO</span><span class="tb"><b>_</b><b>×</b></span></div>
+        <div class="body explorer">
+          <div class="file"><span class="big-ico i-dip"></span><div><b>Defesa_Cibernetica.dip</b><small>FIAP · concluído 06/2026 · Tecnólogo</small></div></div>
+          <div class="file"><span class="big-ico i-dip"></span><div><b>Ciencia_Computacao.dip</b><small>UNIP Alphaville · 12/2021 · Bacharel</small></div></div>
+        </div>
+        <div class="status"><span>2 objeto(s)</span><span>verificado ✔</span></div>
+      </div>
+      <div class="win w95">
+        <div class="title"><span class="ico i-chip"></span><span>Gerenciador de processos</span><span class="tb"><b>_</b><b>×</b></span></div>
+        <div class="body">
+          <table class="procs">
+            <thead><tr><th>Processo</th><th>Período</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>dev_vr_ar.exe<small>VR Quest · Unity, Blender, Premiere, operação de VR em eventos</small></td><td>2017 → hoje</td><td class="run">rodando</td></tr>
+              <tr><td>helpdesk_ti.exe<small>Prefeitura de Itapevi · hardware, redes, SO, incidentes</small></td><td>jun–out 2019</td><td>encerrado</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="answer" data-flag="FLAG{fiap_2026}"><label>Onde o alvo se formou em 2026?</label><span class="field"></span><span class="ok">✔ correto</span></div>
+  </section>
+
+  <!-- 3. Task 3 — Scan de habilidades -->
+  <section class="stage" id="s-scan" data-phase="scan" data-label="SCANNING" data-cmds='[["nmap -sV -p- skills.brian","Starting Nmap ...\nHost is up (0.001s latency)."]]'>
+    <div class="task-head"><span class="tag">TASK 3</span> Scan de habilidades</div>
+    <div class="win xw wide">
+      <div class="title"><span class="ico i-term"></span><span>nmap -sV -p- skills.brian</span><span class="tb"><b>×</b></span></div>
+      <div class="body crt">
+        <div class="progress"><span>scan</span><i class="pbar" id="scanBar"></i><span id="scanPct">0%</span></div>
+        <table class="ports" id="ports">
+          <thead><tr><th>PORT</th><th>STATE</th><th>SERVICE / VERSION</th></tr></thead>
+          <tbody>
+            <tr><td>22/tcp</td><td>open</td><td>linux — RHEL, Bash, SELinux, Ansible (RH124/RH134)</td></tr>
+            <tr><td>53/tcp</td><td>open</td><td>redes — OSI/TCP-IP, sub-redes, VLAN, roteamento, DNS, DHCP</td></tr>
+            <tr><td>443/tcp</td><td>open</td><td>defesa — Zero Trust, SASE, FortiGate, VPN, controle de acesso</td></tr>
+            <tr><td>514/udp</td><td>open</td><td>siem — análise de logs, resposta a incidentes, NIST, ISO 27001, LGPD</td></tr>
+            <tr><td>8080/tcp</td><td>open</td><td>pentest — OWASP, PTES, Metasploit, Burp, Nmap, Nessus, Wireshark</td></tr>
+            <tr><td>1337/tcp</td><td>open</td><td>osint — pessoas, empresas, domínios; arquivos e metadados (forense)</td></tr>
+            <tr><td>3306/tcp</td><td>open</td><td>dados — noções de SQL para logs, privilégios, SQL Injection</td></tr>
+            <tr><td>5000/tcp</td><td>open</td><td>infra — data center, virtualização, nuvem, alta disponibilidade, backup</td></tr>
+            <tr><td>8888/tcp</td><td>open</td><td>automacao — Python, assistentes de IA (agentes, MCP), Power BI</td></tr>
+          </tbody>
+        </table>
+        <p class="mono dim" id="scanDone">Nmap done: 1 IP address (1 host up)</p>
+      </div>
+    </div>
+    <div class="answer" data-flag="FLAG{9_ports_open}"><label>Quantas portas estão abertas?</label><span class="field"></span><span class="ok">✔ correto</span></div>
+  </section>
+
+  <!-- 4. Task 4 — Exploração: conquistas -->
+  <section class="stage" id="s-exploit" data-phase="exploit" data-label="EXPLORAÇÃO" data-cmds='[["./conquistas --list","[GOLD] FIAP Next CTF ...... 1º lugar\n[ HTB] Hack The Box ...... rank Hacker"]]'>
+    <div class="task-head"><span class="tag">TASK 4</span> Exploração — conquistas</div>
+    <div class="grid-2">
+      <div class="win w95 dialog">
+        <div class="title"><span class="ico i-trophy"></span><span>Conquista desbloqueada</span><span class="tb"><b>×</b></span></div>
+        <div class="body row">
+          <span class="big-ico i-trophy-big"></span>
+          <div><b>FIAP Next CTF — 1º lugar</b><p>Medalha de ouro na competição Capture The Flag de segurança da FIAP.</p><span class="btn small">OK</span></div>
+        </div>
+      </div>
+      <div class="win w95 dialog">
+        <div class="title"><span class="ico i-skull"></span><span>Rank atualizado</span><span class="tb"><b>×</b></span></div>
+        <div class="body row">
+          <span class="big-ico i-box"></span>
+          <div><b>Hack The Box — Hacker</b><p>Rank conquistado resolvendo máquinas e desafios práticos de segurança.</p><span class="btn small">OK</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="answer" data-flag="FLAG{ctf_gold_htb_hacker}"><label>Qual colocação no CTF da FIAP?</label><span class="field"></span><span class="ok">✔ correto</span></div>
+  </section>
+
+  <!-- 5. Task 5 — Loot: certificados -->
+  <section class="stage" id="s-loot" data-phase="loot" data-label="LOOT" data-cmds='[["ls ~/loot/certificados","fortinet_sase  google_foundations  google_play_it_safe\nmichigan_python  michigan_data_structures\nredhat_rh124  redhat_rh134  solyd_pentest"]]'>
+    <div class="task-head"><span class="tag">TASK 5</span> Loot — certificados</div>
+    <div class="win w95 wide">
+      <div class="title"><span class="ico i-folder"></span><span>C:\LOOT\CERTIFICADOS</span><span class="tb"><b>_</b><b>□</b><b>×</b></span></div>
+      <div class="menu"><span>Arquivo</span><span>Exibir</span><span>Ajuda</span></div>
+      <div class="body icons" id="certIcons"></div>
+      <div class="status"><span>8 objeto(s)</span><span>clique duas vezes… ou uma, tanto faz</span></div>
+    </div>
+    <div class="answer" data-flag="FLAG{8_certs_looted}"><label>Quantos certificados no loot?</label><span class="field"></span><span class="ok">✔ correto</span></div>
+  </section>
+
+  <!-- 6. Task 6 — Pivot: projeto Fortinet -->
+  <section class="stage" id="s-pivot" data-phase="pivot" data-label="PIVOTING" data-cmds='[["cat quests/fortinet.md","# rede corporativa segura\nAD ──LDAP──▶ FortiGate ──▶ LAN\nWeb Filtering + logs → SOC"]]'>
+    <div class="task-head"><span class="tag">TASK 6</span> Pivoting — projeto de rede</div>
+    <div class="grid-2">
+      <div class="win xw">
+        <div class="title"><span class="ico i-net"></span><span>topologia.svg</span><span class="tb"><b>×</b></span></div>
+        <div class="body">
+          <svg class="topo" viewBox="0 0 320 200" role="img" aria-label="Topologia: Active Directory autentica via LDAP no FortiGate, que protege a LAN com dois clientes e envia logs ao SIEM">
+            <path class="wire" id="w1" d="M70 50 H160"/><path class="wire" id="w2" d="M160 50 V110"/>
+            <path class="wire" id="w3" d="M160 110 L80 170"/><path class="wire" id="w4" d="M160 110 L240 170"/>
+            <path class="wire" id="w5" d="M160 50 H260"/>
+            <g class="box"><rect x="10" y="34" width="60" height="32"/><text x="40" y="54">AD</text></g>
+            <g class="box fw"><rect x="125" y="34" width="70" height="32"/><text x="160" y="54">FortiGate</text></g>
+            <g class="box"><rect x="235" y="34" width="75" height="32"/><text x="272" y="54">SIEM</text></g>
+            <g class="box"><rect x="130" y="96" width="60" height="28"/><text x="160" y="114">LAN</text></g>
+            <g class="box"><rect x="45" y="160" width="70" height="28"/><text x="80" y="178">PC 1</text></g>
+            <g class="box"><rect x="205" y="160" width="70" height="28"/><text x="240" y="178">PC 2</text></g>
+            <circle class="pkt" r="4"><animateMotion dur="2.4s" repeatCount="indefinite" path="M70 50 H160 V110 L80 170"/></circle>
+            <circle class="pkt b" r="4"><animateMotion dur="3s" repeatCount="indefinite" path="M240 170 L160 110 V50 H260"/></circle>
+          </svg>
+        </div>
+      </div>
+      <div class="win w95">
+        <div class="title"><span class="ico i-note"></span><span>quest_fortinet.log</span><span class="tb"><b>_</b><b>×</b></span></div>
+        <div class="body">
+          <ul class="checks">
+            <li>Windows Server AD integrado ao FortiGate (LDAP)</li>
+            <li>Web Filtering FortiGuard bloqueando e registrando acessos</li>
+            <li>FortiGate como gateway da LAN com 2 clientes</li>
+            <li>Testes de login e controle de acesso centralizado</li>
+            <li>PoC documentada + proposta FortiAnalyzer e SIEM</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="answer" data-flag="FLAG{ldap_fortigate}"><label>Protocolo entre o AD e o firewall?</label><span class="field"></span><span class="ok">✔ correto</span></div>
+  </section>
+
+  <!-- 7. Task 7 — Privesc: hobby -->
+  <section class="stage" id="s-privesc" data-phase="privesc" data-label="PRIV ESC" data-cmds='[["xxd hobby.bin | head -4","00000000: 6465 636f 6d70 696c 6163 616f  decompilacao\n00000010: 7265 636f 6d70 696c 6163 616f  recompilacao\n00000020: 706f 7274 696e 6720 7275 7374  porting rust"],["sudo -l","(root) NOPASSWD: /usr/bin/curiosidade"]]'>
+    <div class="task-head"><span class="tag">TASK 7</span> Escalada — curiosidades</div>
+    <div class="win xw wide">
+      <div class="title"><span class="ico i-chip"></span><span>hexedit hobby.bin</span><span class="tb"><b>×</b></span></div>
+      <div class="body crt hex" id="hex"></div>
+      <div class="body paper2">
+        Por hobby, gosto muito de projetos de <b>descompilação e recompilação</b> (engenharia reversa) para portar software a plataformas para as quais ele não foi projetado — como fazer programas de Windows rodarem em Linux ou em outras arquiteturas de hardware — usando <b>Rust</b>.
+      </div>
+    </div>
+    <div class="answer" data-flag="FLAG{rust_porting}"><label>Linguagem usada nos ports?</label><span class="field"></span><span class="ok">✔ correto</span></div>
+  </section>
+
+  <!-- 8. root -->
+  <section class="stage" id="s-contato" data-phase="root" data-label="ROOT" data-cmds='[["cat /root/root.txt","FLAG{contrate_o_brian}"],["echo $CONTATO","linkedin.com/in/briancmik · briancm@hotmail.com.br"]]'>
+    <div class="task-head"><span class="tag">TASK 8</span> root.txt</div>
+    <div class="win w95 dialog wide">
+      <div class="title"><span class="ico i-mail"></span><span>Nova mensagem</span><span class="tb"><b>_</b><b>×</b></span></div>
+      <div class="body">
+        <table class="kv mail">
+          <tr><td>Para:</td><td><a href="mailto:briancm@hotmail.com.br">briancm@hotmail.com.br</a></td></tr>
+          <tr><td>LinkedIn:</td><td><a href="https://www.linkedin.com/in/briancmik/" target="_blank" rel="noopener">linkedin.com/in/briancmik</a></td></tr>
+          <tr><td>GitHub:</td><td><a href="https://github.com/Ninaji" target="_blank" rel="noopener">github.com/Ninaji</a></td></tr>
+          <tr><td>Assunto:</td><td>Vaga júnior · Blue Team / SOC</td></tr>
+        </table>
+        <div class="paper">Máquina comprometida com sucesso. Disponível para início imediato, inglês fluente. Bora conversar?</div>
+        <div class="btns">
+          <a class="btn" href="mailto:briancm@hotmail.com.br?subject=Vaga%20j%C3%BAnior%20-%20Blue%20Team%20%2F%20SOC">Enviar</a>
+          <a class="btn" href="curriculo.pdf" download>Anexar curriculo.pdf</a>
+        </div>
+      </div>
+    </div>
+    <div class="answer" data-flag="FLAG{contrate_o_brian}"><label>root.txt</label><span class="field"></span><span class="ok">✔ correto</span></div>
+    <p class="foot mono">© 2026 Brian Cassemiro Mikalkenas · nenhuma máquina real foi invadida</p>
+  </section>
+</main>
+
+<!-- xterm fixo que digita sozinho -->
+<aside class="win xw term" id="term" aria-label="Terminal decorativo">
+  <div class="title"><span class="ico i-term"></span><span>brian@kali: ~</span><span class="tb"><b id="termMin" role="button" tabindex="0" aria-label="Minimizar terminal">_</b></span></div>
+  <pre class="term-body crt" id="termBody"></pre>
+</aside>
+
+<!-- janela de propriedades do certificado -->
+<div class="modal" id="modal" hidden>
+  <div class="win w95 dialog" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="title"><span class="ico i-cert"></span><span id="mTitle">Propriedades</span><span class="tb"><b id="mClose" role="button" tabindex="0" aria-label="Fechar">×</b></span></div>
+    <div class="body">
+      <div class="tabs"><span class="on">Geral</span><span>Detalhes</span></div>
+      <div class="m-img" id="mImg"></div>
+      <table class="kv"><tr><td>Emissor:</td><td id="mIssuer"></td></tr><tr><td>Raridade:</td><td id="mRare"></td></tr></table>
+      <p id="mDesc"></p>
+      <div class="btns right"><span class="btn" id="mOk" role="button" tabindex="0">OK</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- barra de tarefas -->
+<nav class="taskbar" aria-label="Seções">
+  <a class="start" href="#s-whoami"><span class="ico i-logo"></span>NOIR/OS</a>
+  <div class="tasks" id="tasks"></div>
+  <span class="clock mono" id="clock">00:00</span>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>
