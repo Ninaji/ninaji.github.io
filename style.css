@@ -93,12 +93,17 @@ b { font-weight: 600; }
   repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 8px); transition: width .4s steps(10); }
 
 /* ---------- área de trabalho ---------- */
-main { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; padding: 60px 20px 50vh 20px; }
-.stage { min-height: 100vh; padding: 12vh 0 6vh; padding-right: 380px; }
-#s-whoami { display: flex; align-items: center; padding-top: 6vh; }
+/* a coluna de conteúdo ocupa toda a área à esquerda do terminal */
+:root { --termw: clamp(320px, 24vw, 460px); --gap: clamp(20px, 2.5vw, 48px); }
+html { font-size: clamp(14px, 0.45vw + 9px, 19px); }
+body { font-size: 1rem; }
+main { position: relative; z-index: 1; padding: 60px calc(var(--termw) + var(--gap) * 2) 50vh var(--gap); }
+.stage { min-height: 100vh; padding: 12vh 0 6vh; max-width: 1240px; margin: 0 auto; }
+#s-whoami { display: flex; align-items: center; justify-content: center; padding-top: 6vh; }
+#s-whoami > .win { width: min(100%, 960px); }
 .task-head {
   display: inline-flex; align-items: center; gap: 10px; margin-bottom: 16px;
-  font: 22px/1 var(--term); color: #eee; background: rgba(0,0,0,.55); padding: 6px 12px;
+  font: 1.45rem/1 var(--term); color: #eee; background: rgba(0,0,0,.55); padding: 6px 12px;
   border-left: 4px solid var(--accent);
 }
 .tag { background: var(--accent); color: #000; padding: 1px 6px; font-size: 18px; }
@@ -112,9 +117,9 @@ main { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; paddin
   padding: 2px;
 }
 .w95 > .title {
-  display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 3px 0 4px;
+  display: flex; align-items: center; gap: 6px; height: 1.6rem; padding: 0 3px 0 4px;
   background: linear-gradient(90deg, var(--title1), var(--title2));
-  color: #fff; font: 600 13px/1 var(--mono);
+  color: #fff; font: 600 .85rem/1 var(--mono);
 }
 .title > span:nth-child(2) { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tb { display: flex; gap: 2px; }
@@ -123,7 +128,7 @@ main { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; paddin
   background: var(--face); color: #000; border: 1px solid; border-color: var(--hi) var(--dk) var(--dk) var(--hi);
   cursor: default;
 }
-.menu { display: flex; gap: 14px; padding: 3px 8px; font-size: 13px; border-bottom: 1px solid var(--lo); }
+.menu { display: flex; gap: 14px; padding: 3px 8px; font-size: .85rem; border-bottom: 1px solid var(--lo); }
 .menu span::first-letter { text-decoration: underline; }
 .w95 > .body { padding: 14px 16px; }
 .status { display: flex; justify-content: space-between; gap: 6px; padding: 2px 4px; font-size: 12px; }
@@ -135,9 +140,9 @@ main { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; paddin
   box-shadow: 6px 6px 0 rgba(0,0,0,.35);
 }
 .xw > .title {
-  display: flex; align-items: center; gap: 6px; height: 22px; padding: 0 4px;
+  display: flex; align-items: center; gap: 6px; height: 1.5rem; padding: 0 4px;
   background: repeating-linear-gradient(0deg, #444 0 1px, #9a9a9a 1px 3px);
-  color: #000; font: 600 13px/1 var(--mono); border-bottom: 1px solid #000;
+  color: #000; font: 600 .85rem/1 var(--mono); border-bottom: 1px solid #000;
 }
 .xw > .title > span:nth-child(2) { background: #d8d4c8; padding: 2px 8px; flex: 0 1 auto; margin-right: auto; }
 .xw .tb b { width: 16px; height: 16px; display: grid; place-items: center; background: #d8d4c8; border: 1px solid #000; font: 700 11px/1 var(--mono); }
@@ -158,7 +163,7 @@ main { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; paddin
 .btns.right { justify-content: flex-end; }
 .btn {
   display: inline-block; min-width: 92px; text-align: center; padding: 5px 14px;
-  background: var(--face); color: #000; text-decoration: none; font: 600 13px/1.2 var(--mono);
+  background: var(--face); color: #000; text-decoration: none; font: 600 .88rem/1.2 var(--mono);
   border: 2px solid; border-color: var(--hi) var(--dk) var(--dk) var(--hi);
   box-shadow: inset -1px -1px 0 var(--lo); cursor: pointer;
 }
@@ -174,7 +179,7 @@ main { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; paddin
 .explorer .file:hover { background: #1c3d6e; color: #fff; }
 .explorer small { display: block; font-size: 12px; opacity: .8; }
 
-.procs { width: 100%; border-collapse: collapse; background: #fff; font-size: 13px; }
+.procs { width: 100%; border-collapse: collapse; background: #fff; font-size: .88rem; }
 .procs th { text-align: left; background: var(--face); border: 1px solid; border-color: var(--hi) var(--dk) var(--dk) var(--hi); padding: 2px 6px; font-weight: 600; }
 .procs td { padding: 6px; border-bottom: 1px dotted #aaa; vertical-align: top; }
 .procs small { display: block; color: #555; font-size: 12px; }
@@ -183,7 +188,7 @@ main { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; paddin
 /* respostas de "flag" estilo sala de CTF */
 .answer {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px;
-  background: rgba(0,0,0,.6); color: #ddd; padding: 8px 12px; font: 18px/1.2 var(--term);
+  background: rgba(0,0,0,.6); color: #ddd; padding: 8px 12px; font: 1.2rem/1.2 var(--term);
   max-width: 640px;
 }
 .answer label { color: var(--accent); }
@@ -192,7 +197,7 @@ main { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; paddin
 .answer.solved .ok { opacity: 1; }
 
 /* ---------- CRT (terminal, nmap, hex) ---------- */
-.crt { background: var(--crt-bg); color: var(--phos); font: 19px/1.25 var(--term); text-shadow: 0 0 2px rgba(125,220,156,.35); }
+.crt { background: var(--crt-bg); color: var(--phos); font: 1.25rem/1.25 var(--term); text-shadow: 0 0 2px rgba(125,220,156,.35); }
 .progress { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
 .pbar { flex: 1; height: 14px; border: 1px solid var(--phos-dim); position: relative; }
 .pbar::after { content: ""; position: absolute; inset: 1px; width: calc(var(--p, 0) * 100% - 2px); max-width: calc(100% - 2px);
@@ -209,12 +214,13 @@ main { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; paddin
 
 /* conquistas */
 .dialog .row { display: flex; gap: 14px; align-items: flex-start; }
-.dialog p { margin: 4px 0 0; font-size: 14px; }
+.dialog p { margin: 4px 0 0; font-size: .95rem; }
 
 /* ícones do loot */
 .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; background: #fff; border: 2px solid; border-color: var(--lo) var(--hi) var(--hi) var(--lo); margin: 4px; }
 .ficon { background: none; border: 1px solid transparent; padding: 8px 4px; cursor: pointer; text-align: center; font: 12px/1.3 var(--mono); color: #000; }
 .ficon .big-ico { margin: 0 auto 6px; }
+.ficon .lbl { display: inline-block; max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
 .ficon:hover span.lbl, .ficon:focus span.lbl { background: #1c3d6e; color: #fff; }
 .ficon:focus-visible { outline: 1px dotted #000; }
 .ficon.pop { animation: pop .35s steps(3); }
@@ -250,8 +256,8 @@ main { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; paddin
 
 /* ícones pixel (gerados por tools/make_icons.py) */
 .ico, .big-ico { display: inline-block; background: center / contain no-repeat; image-rendering: pixelated; flex: none; }
-.ico { width: 16px; height: 14px; }
-.big-ico { width: 48px; height: 42px; }
+.ico { width: 1.05rem; height: .95rem; }
+.big-ico { width: 3.2rem; height: 2.8rem; }
 .i-term { background-image: url(assets/icons/term.svg); }
 .i-folder { background-image: url(assets/icons/folder.svg); }
 .i-note { background-image: url(assets/icons/note.svg); }
@@ -278,10 +284,10 @@ main { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; paddin
 
 /* ---------- terminal fixo ---------- */
 .term {
-  position: fixed; right: 18px; top: 60px; z-index: 30;
-  width: 360px; display: flex; flex-direction: column;
+  position: fixed; right: var(--gap); top: 64px; z-index: 30;
+  width: var(--termw); display: flex; flex-direction: column;
 }
-.term-body { margin: 0; height: min(62vh, 520px); overflow-y: auto; padding: 8px 10px; white-space: pre-wrap; word-break: break-word; }
+.term-body { margin: 0; height: calc(100vh - 150px); overflow-y: auto; padding: 8px 10px; white-space: pre-wrap; word-break: break-word; }
 .term.min .term-body { display: none; }
 .p-user { color: #6fa8dc; } .out { color: #b9cbbf; }
 .cursor { display: inline-block; width: 9px; height: 17px; background: var(--phos); vertical-align: -3px; animation: blink 1s steps(1) infinite; }
@@ -316,12 +322,11 @@ main { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; paddin
 
 /* ---------- responsivo ---------- */
 @media (max-width: 1100px) {
-  .stage { padding-right: 0; }
-  .term { top: auto; bottom: 42px; right: 12px; width: min(360px, calc(100vw - 24px)); }
+  main { padding: 60px var(--gap) 50vh; }
+  .term { top: auto; bottom: 42px; right: 12px; width: min(380px, calc(100vw - 24px)); }
   .term-body { height: 170px; }
 }
 @media (max-width: 760px) {
-  body { font-size: 14px; }
   main { padding: 52px 12px 60vh; }
   .stage { min-height: auto; padding: 10vh 0 4vh; }
   #s-whoami { min-height: 92vh; }
@@ -335,6 +340,8 @@ main { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; paddin
   .ports td:nth-child(2), .ports th:nth-child(2) { display: none; }
   .crt { font-size: 16px; }
   .tasks a span.t { display: none; }
+  .icons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ficon { font-size: 11px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -152,7 +152,7 @@
   const toggleTerm = () => $('#term').classList.toggle('min');
   termMin.addEventListener('click', toggleTerm);
   termMin.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleTerm(); } });
-  if (innerWidth < 760) $('#term').classList.add('min');
+  if (matchMedia('(max-width: 760px)').matches) $('#term').classList.add('min');
 
   /* ---------- efeitos de cada seção ---------- */
   const effects = {
